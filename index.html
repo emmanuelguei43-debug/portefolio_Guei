@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guei Ange-Emmanuel — Développeur Full-stack, Abidjan</title>
+<meta name="description" content="Portfolio de Guei Ange-Emmanuel, stagiaire développeur Full-stack à Abidjan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#123524; --paper:#F4F6F1; --saffron:#F4B223; --ink:#16231C; --muted:#5B6B62; --line:#CBD3C9;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Public Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+/* Hero */
+.hero{background:var(--forest);color:#F4F6F1;padding:28px 0 72px}
+nav{display:flex;gap:22px;justify-content:flex-end;font-size:15px;margin-bottom:72px}
+nav a{text-decoration:none;opacity:.85}
+nav a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--saffron);text-underline-offset:6px}
+.hero h1{font-family:var(--head);font-weight:800;font-size:clamp(46px,11vw,120px);line-height:.95;letter-spacing:-.03em}
+.hero h1 span{display:block;color:var(--saffron)}
+.hero p{max-width:560px;margin-top:28px;font-size:19px;opacity:.9}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;border:2px solid var(--saffron)}
+.btn.main{background:var(--saffron);color:var(--forest)}
+.btn.alt{color:var(--saffron)}
+.btn:hover{background:#fff;border-color:#fff;color:var(--forest)}
+
+/* Sections */
+section{padding:72px 0}
+h2{font-family:var(--head);font-weight:800;font-size:clamp(30px,5vw,46px);letter-spacing:-.02em;line-height:1.1;margin-bottom:12px}
+.lead{color:var(--muted);max-width:560px;margin-bottom:36px}
+
+/* Liste de projets */
+.projects{list-style:none;padding:0;border-top:2px solid var(--ink)}
+.project{display:grid;grid-template-columns:1fr;gap:6px;padding:22px 0;border-bottom:1px solid var(--line)}
+.project h3{font-family:var(--head);font-weight:500;font-size:24px;line-height:1.2}
+.project p{color:var(--muted);max-width:620px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:#E3E9E1}
+.tag.state{background:var(--saffron);color:var(--forest);font-weight:600}
+.project a.link{font-weight:600;margin-top:4px;display:inline-block}
+@media(min-width:760px){
+  .project{grid-template-columns:260px 1fr;gap:32px}
+}
+
+/* À propos */
+.about{background:#E9EEE6}
+.about .cols{display:grid;gap:32px}
+@media(min-width:760px){.about .cols{grid-template-columns:1.3fr 1fr}}
+.skills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.skills li{padding:6px 14px;border:1.5px solid var(--forest);border-radius:999px;font-size:15px}
+
+/* Photos */
+.gallery{columns:1;column-gap:14px}
+@media(min-width:560px){.gallery{columns:2}}
+@media(min-width:900px){.gallery{columns:3}}
+.gallery button{display:block;width:100%;padding:0;margin:0 0 14px;border:0;background:none;cursor:zoom-in;break-inside:avoid}
+.gallery img{display:block;width:100%;height:auto;border-radius:6px}
+.empty{border:2px dashed var(--line);border-radius:8px;padding:28px;color:var(--muted)}
+.empty code{background:#E3E9E1;padding:1px 6px;border-radius:4px}
+dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
+dialog::backdrop{background:rgba(10,20,15,.88)}
+dialog img{max-width:94vw;max-height:84vh;display:block;margin:0 auto;border-radius:6px}
+dialog p{color:#fff;text-align:center;margin-top:10px}
+dialog .close{position:fixed;top:14px;right:14px;background:var(--saffron);color:var(--forest);border:0;border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer}
+
+/* Contact */
+.contact{background:var(--forest);color:#F4F6F1}
+.contact .lead{color:#C9D6CC}
+.contact a.big{font-family:var(--head);font-weight:800;font-size:clamp(22px,5vw,40px);color:var(--saffron);word-break:break-all}
+footer{background:var(--forest);color:#9FB3A6;padding:0 0 32px;font-size:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Navigation principale">
+      <a href="#projets">Projets</a>
+      <a href="#photos">Photos</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <h1>Guei<span>Ange-Emmanuel</span></h1>
+    <p>Développeur  Full-stack à Abidjan. Je construis des sites et des applications en cas de bésoins .</p>
+    <div class="cta">
+      <a class="btn main" href="#projets">Voir mes projets</a>
+      <a class="btn alt" href="#contact">Me contacter</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="projets">
+  <div class="wrap">
+    <h2>Mes projets</h2>
+    <p class="lead">Des applications réelles, en PHP, MySQL et front-end web. Certaines sont terminées, d’autres en cours.</p>
+    <ul class="projects" id="projectList"></ul>
+  </div>
+</section>
+
+<section id="photos" style="background:#E9EEE6">
+  <div class="wrap">
+    <h2>Photos</h2>
+    <p class="lead">Quelques images de mon quotidien et de mon travail. Touche une photo pour l’agrandir.</p>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<section id="apropos" class="about" style="background:var(--paper)">
+  <div class="wrap">
+    <h2>À propos</h2>
+    <div class="cols">
+      <p>Je suis stagiaire Full-stack en Côte d’Ivoire. Mes cours couvrent la programmation, les bases de données, la comptabilité et la gestion, les mathématiques et le droit. À côté, je développe des projets web pour des entreprises et des communautés autour de moi, de la conception à la mise en ligne.</p>
+      <ul class="skills" aria-label="Compétences">
+        <li>PHP</li><li>PDO / MySQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Android Studio</li><li>Linux</li><li>Cybersécurité</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Travaillons ensemble</h2>
+    <p class="lead">Stage, mission ou nouveau projet : écris-moi.</p>
+    <a class="big" href="mailto:emmanuelguei294@gmail.com">emmanuelguei294@gmail.com</a>
+    <p style="margin-top:14px" id="githubLine"></p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="year"></span> Guei Ange-Emmanuel · Abidjan, Côte d’Ivoire</div></footer>
+
+<dialog id="viewer" aria-label="Photo agrandie">
+  <button class="close" id="closeViewer">Fermer</button>
+  <img id="viewerImg" alt="">
+  <p id="viewerCap"></p>
+</dialog>
+
+<script>
+/* ============ À MODIFIER ============ */
+const GITHUB_URL = ""; // ex. "https://github.com/ton-pseudo"
+
+// Pour chaque projet : titre, description, technologies, état,
+// et "lien" (adresse du site ou du dépôt GitHub, laisse "" s’il n’y en a pas).
+const PROJETS = [
+  {titre:"GareConnect", etat:"En cours", tech:["Web","SaaS"], lien:"",
+   desc:"Plateforme web pour gérer les gares routières de transport de voyageurs en Côte d’Ivoire."},
+  {titre:"CRM DIANOCH(plateforme entreprise)", etat:"En cours", tech:["PHP","PDO","MySQL"], lien:"",
+   desc:"Outil de secrétariat pour l’entreprise DIANOCH : tableau de bord, clients, marchés, commandes et alertes de relance selon les dates limites de paiement."},
+  {titre:"Espace client logements", etat:"En cours", tech:["PHP","MySQL"], lien:"",
+   desc:"Formulaire en plusieurs étapes, inscription, connexion et tableau de bord où le client retrouve ses choix, ses montants et ses dates."},
+  {titre:"DIANOCH Académique", etat:"Terminé", tech:["PHP","PDO"], lien:"https://devwebtuto.great-site.net/formationdi/index.php",
+   desc:"Formulaire d’inscription aux formations, en ligne ou en présentiel, relié à une base de données."},
+  {titre:"DevWebTuto", etat:"Terminé", tech:["PHP","MySQL"], lien:"https://devwebtuto.great-site.net/DevWebTuto/index.php",
+   desc:"Site de tutoriels pour apprendre le développement web avec PHP et MySQL."},
+  {titre:"Suivi de paiement de loyer", etat:"En cours", tech:["Web","Équipe de 4"], lien:"",
+   desc:"Application développée avec trois amis : propriétaires et locataires signalent et suivent les paiements de loyer."},
+  {titre:"Recensement de Klangbolably(site client)", etat:"Terminé", tech:["Web","Base de données"], lien:"#",
+   desc:"Application de recensement des habitants du village de Klangbolably."},
+  {titre:"State ViDEO", etat:"Idée en cours", tech:["Web","Vidéo"], lien:"",
+   desc:"Site de téléchargement de vidéos."},
+  {titre:"Site vitrine vidéo", etat:"En cours", tech:["HTML","CSS","JavaScript"], lien:"",
+   desc:"Front-end d’un site vitrine entièrement construit autour de la vidéo."},
+  {titre:"Maklist digitale", etat:"Terminé", tech:["Produit numérique"], lien:"",
+   desc:"Guide numérique destiné aux demandeurs d’emploi en Côte d’Ivoire, vendu via Chariow."},
+  {titre:"Paiement Wave et Orange Money", etat:"Idée", tech:["Paiement mobile"], lien:"",
+   desc:"Logiciel de paiement à distance intégrant Wave et Orange Money."},
+  {titre:"Bot CodinGame (ODC)", etat:"En cours", tech:["Algorithmique"], lien:"",
+   desc:"Bot pour le combat de programmation organisé par ODC sur CodinGame."}
+];
+
+// Photos : mets tes images dans le dossier "photos" puis ajoute une ligne par image.
+// Exemple : {src:"photos/atelier.jpg", legende:"Atelier de code à Abidjan"},
+const PHOTOS = [
+];
+/* ================================== */
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.getElementById("projectList").innerHTML = PROJETS.map(p => `
+  <li class="project">
+    <div>
+      <h3>${esc(p.titre)}</h3>
+      <div class="tags"><span class="tag state">${esc(p.etat)}</span>${p.tech.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+    </div>
+    <div>
+      <p>${esc(p.desc)}</p>
+      ${p.lien ? `<a class="link" href="${esc(p.lien)}" target="_blank" rel="noopener">Voir le projet</a>` : ""}
+    </div>
+  </li>`).join("");
+
+const gal = document.getElementById("gallery");
+if (PHOTOS.length === 0) {
+  gal.outerHTML = '<div class="empty">Aucune photo pour l’instant. Ajoute tes images dans le dossier <code>photos/</code>, puis liste-les dans <code>PHOTOS</code> au début du script de <code>index.html</code>.</div>';
+} else {
+  gal.innerHTML = PHOTOS.map((p,i) => `<button data-i="${i}" aria-label="Agrandir : ${esc(p.legende||"photo")}"><img src="${esc(p.src)}" alt="${esc(p.legende||"")}" loading="lazy"></button>`).join("");
+  const dlg = document.getElementById("viewer");
+  gal.addEventListener("click", e => {
+    const b = e.target.closest("button"); if(!b) return;
+    const p = PHOTOS[b.dataset.i];
+    document.getElementById("viewerImg").src = p.src;
+    document.getElementById("viewerImg").alt = p.legende || "";
+    document.getElementById("viewerCap").textContent = p.legende || "";
+    dlg.showModal();
+  });
+  document.getElementById("closeViewer").onclick = () => dlg.close();
+  dlg.addEventListener("click", e => { if(e.target === dlg) dlg.close(); });
+}
+
+if (GITHUB_URL) document.getElementById("githubLine").innerHTML = `<a href="${esc(GITHUB_URL)}" target="_blank" rel="noopener" style="color:#fff">Mon GitHub</a>`;
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
